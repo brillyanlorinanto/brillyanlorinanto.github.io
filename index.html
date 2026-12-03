@@ -5,139 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brillyan Lorinanto – Virtual Assistant</title>
 <meta name="description" content="Virtual Assistant for scheduling, inbox support, data entry and travel coordination.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 body{margin:0}
-a{color:#8A5A12}a:hover{color:#5E3C08}
-.w{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
-.sec{padding:80px 0}
-.h2{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1.1;font-weight:700;margin:0 0 12px;color:#2B2118}
-.lead{font-size:18px;line-height:1.6;color:#5F4E3C;margin:0 0 40px;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{background:#FFFAF0;border:1px solid #E8D5AE;border-radius:18px;padding:28px;box-sizing:border-box}
-.card h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin:0 0 8px;color:#2B2118}
-.card p{margin:0;font-size:16px;line-height:1.55;color:#5F4E3C}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6B4509;background:#F3DDB0;border-radius:999px;padding:5px 12px;margin-bottom:14px}
-.btn{display:inline-block;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:14px 28px;min-height:44px;box-sizing:border-box}
-.chip{display:inline-block;font-size:15px;font-weight:500;color:#2B2118;background:#F3DDB0;border-radius:999px;padding:10px 18px;margin:0 8px 10px 0}
-.num{width:44px;height:44px;border-radius:50%;background:#C9964A;color:#2B2118;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-
-img{max-width:100%}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
+img{max-width:100%}
+a{color:#2F4FD8}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 50% at 12% 8%,#9CC3FF 0,transparent 70%),radial-gradient(50% 45% at 90% 15%,#E3B8FF 0,transparent 70%),radial-gradient(55% 50% at 80% 90%,#9FE7E0 0,transparent 70%),radial-gradient(50% 45% at 8% 85%,#FFD0B8 0,transparent 70%),#EAF0FB}
+.pg{position:relative;z-index:1}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+.sec{padding:72px 0}
+.g{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.28));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 14px 40px rgba(40,60,120,.14);border-radius:28px}
+.h2{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 12px;color:#0B1530}
+.lead{font-size:18px;line-height:1.6;color:#3B4766;margin:0 0 36px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{padding:28px}
+.card h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;color:#0B1530}
+.card p{margin:0;font-size:16px;line-height:1.55;color:#3B4766}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#243BA8;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.btn{display:inline-block;font-weight:600;font-size:16px;text-decoration:none;border-radius:999px;padding:14px 28px;min-height:44px}
+.pri{background:linear-gradient(135deg,#3B6CF0,#6A4CE8);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(70,80,220,.35)}
+.sec2{color:#0B1530;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff}
+.num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3B6CF0,#6A4CE8);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.chip{display:inline-block;font-size:15px;font-weight:500;color:#0B1530;padding:10px 18px;margin:0 8px 10px 0;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
+.nav a{text-decoration:none;color:#0B1530;font-size:15px;font-weight:500}
 @media(max-width:700px){
-.w{padding:0 20px}
-.panel{padding:20px 20px 40px!important}
-.name{font-size:48px!important}
-.h2{font-size:34px}
-.sec{padding:56px 0}
+.w{padding:0 16px}
+.sec{padding:48px 0}
+.h2{font-size:30px}
+.name{font-size:44px!important}
+.hero{padding:24px!important}
 }
 </style>
 </head>
 <body>
-<div style="font-family:Inter,sans-serif;background:#F8EEDB;color:#2B2118">
+<div style="font-family:Inter,sans-serif;color:#0B1530">
+<div class="bg"></div>
+<div class="pg">
 
-<div style="background:#D9AE6A;padding:32px 0 56px">
-<div class="w">
-<div class="panel" style="background:#F8EEDB;border-radius:28px;padding:24px 40px 56px;box-shadow:0 18px 40px rgba(43,33,24,.18)">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:40px">
-<span style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px">Brillyan Lorinanto</span>
-<span style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;letter-spacing:.06em;text-transform:uppercase">
-<a href="#services" style="text-decoration:none;color:#2B2118">Services</a>
-<a href="#work" style="text-decoration:none;color:#2B2118">Portfolio</a>
-<a href="#about" style="text-decoration:none;color:#2B2118">About</a>
-<a href="#contact" style="text-decoration:none;color:#2B2118">Contact</a>
+<div class="w" style="padding-top:20px;position:sticky;top:0;z-index:5">
+<div class="g nav" style="border-radius:999px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 24px">
+<span style="font-weight:700;font-size:18px;letter-spacing:-.01em">Brillyan Lorinanto</span>
+<span style="display:flex;flex-wrap:wrap;gap:8px 22px">
+<a href="#services">Services</a><a href="#work">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a>
 </span>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:1 1 440px">
+</div>
+
+<div class="w" style="padding-top:32px">
+<div class="g hero" style="padding:48px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;border-radius:40px">
+<div style="flex:1 1 420px">
 <span class="tag">Available for remote work</span>
-<h1 class="name" style="font-family:'Cormorant Garamond',serif;font-size:76px;line-height:1;font-weight:700;margin:0 0 8px;color:#2B2118">Brillyan Lorinanto</h1>
-<p style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#6B4509;font-weight:600;margin:0 0 20px">Virtual Assistant</p>
-<p style="font-size:18px;line-height:1.6;color:#5F4E3C;margin:0 0 32px;max-width:520px">I help busy founders, travel businesses and small teams stay organised with scheduling, inbox support, data entry and trip planning. My hospitality background makes me careful with details and warm with clients.</p>
+<h1 class="name" style="font-size:68px;line-height:1.02;font-weight:700;letter-spacing:-.035em;margin:0 0 10px">Brillyan Lorinanto</h1>
+<p style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#243BA8;font-weight:600;margin:0 0 20px">Virtual Assistant</p>
+<p style="font-size:18px;line-height:1.6;color:#3B4766;margin:0 0 32px;max-width:520px">I help busy founders, travel businesses and small teams stay organised with scheduling, inbox support, data entry and trip planning. My hospitality background makes me careful with details and warm with clients.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a class="btn" href="#contact" style="background:#C9964A;color:#2B2118">Work with me</a>
-<a class="btn" href="#work" style="background:transparent;color:#2B2118;border:2px solid #2B2118">View portfolio</a>
+<a class="btn pri" href="#contact">Work with me</a>
+<a class="btn sec2" href="#work">View portfolio</a>
 </div>
 </div>
-<div style="flex:0 1 380px;width:100%;position:relative;padding:12px;box-sizing:border-box">
-<img src="foto.jpg" alt="Portrait of Brillyan Lorinanto in a black suit" style="position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:200px 200px 28px 28px;outline:2px solid #C9964A;outline-offset:10px;box-shadow:0 20px 40px rgba(43,33,24,.16)">
+<div style="flex:0 1 340px;width:100%">
+<img src="foto.jpg" alt="Portrait of Brillyan Lorinanto in a black suit" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:32px;border:3px solid rgba(255,255,255,.8);box-shadow:0 18px 40px rgba(40,60,120,.25)">
 </div>
 </div>
-</div>
-</div>
-</div>
-
-<div class="w" style="padding-top:48px;padding-bottom:16px">
-<div style="display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;font-size:15px;color:#5F4E3C">
-<span><b style="color:#2B2118">Surabaya, Indonesia</b> (WIB, UTC+7)</span>
-<span><b style="color:#2B2118">6 to 8 hours</b> per day, flexible</span>
-<span><b style="color:#2B2118">English</b> TOEFL ITP 463, CEFR B1</span>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;justify-content:center">
+<span class="g" style="border-radius:999px;padding:12px 22px;font-size:15px"><b>Surabaya</b> · WIB (UTC+7)</span>
+<span class="g" style="border-radius:999px;padding:12px 22px;font-size:15px"><b>6 to 8 hours</b> per day, flexible</span>
+<span class="g" style="border-radius:999px;padding:12px 22px;font-size:15px"><b>English</b> TOEFL ITP 463 · CEFR B1</span>
 </div>
 </div>
 
-<div id="services" class="sec">
-<div class="w">
+<div id="services" class="sec"><div class="w">
 <h2 class="h2">Services</h2>
-<p class="lead">A focused set of services, each backed by sample work you can open below.</p>
+<p class="lead">A focused set of services, each backed by sample work in the portfolio.</p>
 <div class="grid">
-<div class="card"><div class="num">1</div><h3>Scheduling and calendar</h3><p>Booking meetings across time zones, keeping calendars clean and sending clear confirmations.</p></div>
-<div class="card"><div class="num">2</div><h3>Inbox support</h3><p>Sorting emails, drafting replies in your tone and flagging what needs your attention.</p></div>
-<div class="card"><div class="num">3</div><h3>Travel and itineraries</h3><p>Day-by-day plans with transport, budget and a booking checklist.</p></div>
-<div class="card"><div class="num">4</div><h3>Data entry and spreadsheets</h3><p>Cleaning messy data and organising it in Google Sheets or Excel.</p></div>
-<div class="card"><div class="num">5</div><h3>Documents and Canva</h3><p>Formatting documents and designing one-page layouts and social posts.</p></div>
-<div class="card"><div class="num">6</div><h3>Event and customer support</h3><p>Participant coordination, guest inquiries and follow-ups.</p></div>
-</div>
-</div>
-</div>
+<div class="g card"><div class="num">1</div><h3>Scheduling and calendar</h3><p>Booking meetings across time zones, keeping calendars clean and sending clear confirmations.</p></div>
+<div class="g card"><div class="num">2</div><h3>Inbox support</h3><p>Sorting emails, drafting replies in your tone and flagging what needs your attention.</p></div>
+<div class="g card"><div class="num">3</div><h3>Travel and itineraries</h3><p>Day-by-day plans with transport, budget and a booking checklist.</p></div>
+<div class="g card"><div class="num">4</div><h3>Data entry and spreadsheets</h3><p>Cleaning messy data and organising it in Google Sheets or Excel.</p></div>
+<div class="g card"><div class="num">5</div><h3>Documents and Canva</h3><p>Formatting documents and designing one-page layouts and social posts.</p></div>
+<div class="g card"><div class="num">6</div><h3>Event and customer support</h3><p>Participant coordination, guest inquiries and follow-ups.</p></div>
+</div></div></div>
 
-<div id="work" class="sec" style="background:#EFD9A8">
-<div class="w">
+<div id="work" class="sec"><div class="w">
 <h2 class="h2">Portfolio</h2>
-<p class="lead">These are practice projects I made to show how I work. They are samples, not past client engagements.</p>
+<p class="lead">Sample projects I am building to show how I work. They are practice work, not past client engagements.</p>
 <div class="grid">
-<div class="card"><span class="tag">Sample project</span><h3>5-day trip itinerary</h3><p>Schedule, transport notes, budget table and booking checklist. [ADD LINK WHEN READY]</p></div>
-<div class="card"><span class="tag">Sample project</span><h3>Inbox and calendar case study</h3><p>20 mock emails sorted, replies drafted and a weekly calendar with time zones. [ADD LINK WHEN READY]</p></div>
-<div class="card"><span class="tag">Sample project</span><h3>Spreadsheet clean-up</h3><p>A messy dataset turned into a clear sheet with formulas, shown before and after. [ADD LINK WHEN READY]</p></div>
-<div class="card"><span class="tag">Sample project</span><h3>Email templates and minutes</h3><p>Inquiry replies, follow-ups and meeting minutes with action items. [ADD LINK WHEN READY]</p></div>
-</div>
-</div>
-</div>
+<div class="g card"><span class="tag">Sample · In progress</span><h3>5-day trip itinerary</h3><p>Schedule, transport notes, budget table and booking checklist.</p></div>
+<div class="g card"><span class="tag">Sample · In progress</span><h3>Inbox and calendar case study</h3><p>Mock emails sorted, replies drafted and a weekly calendar across time zones.</p></div>
+<div class="g card"><span class="tag">Sample · In progress</span><h3>Spreadsheet clean-up</h3><p>A messy dataset turned into a clear sheet with formulas, shown before and after.</p></div>
+<div class="g card"><span class="tag">Sample · In progress</span><h3>Email templates and minutes</h3><p>Inquiry replies, follow-ups and meeting minutes with action items.</p></div>
+</div></div></div>
 
-<div id="about" class="sec">
-<div class="w">
+<div id="about" class="sec"><div class="w">
 <h2 class="h2">Experience and credentials</h2>
 <p class="lead">Hands-on coordination and service work from my Hotel and Tourism Business studies at Universitas Ciputra.</p>
 <div class="grid">
-<div class="card"><h3>Malaysia field trip, 2024</h3><p>Part of the team planning itinerary, transport and accommodation for 30 participants.</p></div>
-<div class="card"><h3>Jakarta field trip, 2023</h3><p>Part of the team designing and leading a one-day program for 50 participants.</p></div>
-<div class="card"><h3>Hospitality internships</h3><p>Kemarii! Restaurant (2025 to 2026) and Hotel Laboratory (2024): guest service, orders and daily operations.</p></div>
-<div class="card"><h3>Training and English</h3><p>OPERA Property Management System training (2024). TOEFL ITP 463, CEFR B1.</p></div>
+<div class="g card"><h3>Malaysia field trip, 2024</h3><p>Part of the team planning itinerary, transport and accommodation for 30 participants.</p></div>
+<div class="g card"><h3>Jakarta field trip, 2023</h3><p>Part of the team designing and leading a one-day program for 50 participants.</p></div>
+<div class="g card"><h3>Hospitality internships</h3><p>Kemarii! Restaurant (2025 to 2026) and Hotel Laboratory (2024): guest service, orders and daily operations.</p></div>
+<div class="g card"><h3>Training and English</h3><p>OPERA Property Management System training (2024). TOEFL ITP 463, CEFR B1.</p></div>
 </div>
-<p style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;margin:48px 0 14px">Tools and systems</p>
+<p style="font-size:22px;font-weight:600;margin:40px 0 14px">Tools and systems</p>
 <div><span class="chip">OPERA PMS</span><span class="chip">Microsoft Office</span><span class="chip">Canva</span></div>
-</div>
-</div>
+</div></div>
 
-<div class="sec" style="background:#EFD9A8">
-<div class="w">
+<div class="sec" style="padding-top:24px"><div class="w">
 <h2 class="h2">How I work</h2>
-<div class="grid" style="margin-top:28px">
-<div class="card"><h3>Availability</h3><p>6 to 8 hours a day with flexible timing. [YOUR EXACT OVERLAP HOURS]</p></div>
-<div class="card"><h3>Communication</h3><p>Clear written updates and a reply within [YOUR RESPONSE TIME].</p></div>
-<div class="card"><h3>Getting started</h3><p>A short call, a trial task, then a simple plan for your weekly priorities.</p></div>
-</div>
-</div>
-</div>
+<div class="grid" style="margin-top:24px">
+<div class="g card"><h3>Availability</h3><p>6 to 8 hours a day with flexible timing. [YOUR EXACT OVERLAP HOURS]</p></div>
+<div class="g card"><h3>Communication</h3><p>Clear written updates and a reply within [YOUR RESPONSE TIME].</p></div>
+<div class="g card"><h3>Getting started</h3><p>A short call, a trial task, then a simple plan for your weekly priorities.</p></div>
+</div></div></div>
 
-<div id="contact" style="background:#2B2118;color:#F8EEDB;padding:88px 0">
-<div class="w" style="text-align:center">
-<h2 class="h2" style="color:#F8EEDB">Let's talk about your next task</h2>
-<p class="lead" style="color:#E3D3B4;margin:0 auto 32px">Send me a short description of what you need help with.</p>
-<a class="btn" href="mailto:briliantlorinanto@gmail.com" style="background:#D9AE6A;color:#2B2118;text-transform:none;letter-spacing:0;font-size:17px">briliantlorinanto@gmail.com</a>
-<p style="font-size:15px;color:#E3D3B4;margin:24px 0 0">LinkedIn: [YOUR LINKEDIN URL]</p>
+<div id="contact" class="sec"><div class="w">
+<div class="g" style="border-radius:40px;padding:56px 32px;text-align:center">
+<h2 class="h2">Let's talk about your next task</h2>
+<p class="lead" style="margin:0 auto 28px">Send me a short description of what you need help with.</p>
+<a class="btn pri" href="mailto:briliantlorinanto@gmail.com">briliantlorinanto@gmail.com</a>
+<p style="font-size:15px;color:#3B4766;margin:22px 0 0">LinkedIn: [YOUR LINKEDIN URL]</p>
 </div>
-</div>
+</div></div>
 
+</div>
 </div>
 </body>
 </html>
