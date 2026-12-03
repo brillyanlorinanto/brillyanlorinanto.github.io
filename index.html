@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:#0B1530;--mut:#3B4766;--acc:#243BA8;--link:#2F4FD8;--g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.28);--gb:rgba(255,255,255,.7);--gh:rgba(255,255,255,.9);--gsh:rgba(40,60,120,.14);--pill:rgba(255,255,255,.6);--pillb:rgba(255,255,255,.9);--s2:rgba(255,255,255,.5);--b0:#EAF0FB;--b1:#9CC3FF;--b2:#E3B8FF;--b3:#9FE7E0;--b4:#FFD0B8}
-@media(prefers-color-scheme:dark){:root{--ink:#EEF2FF;--mut:#B6C0DC;--acc:#A9BBFF;--link:#9DB4FF;--g1:rgba(255,255,255,.13);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.2);--gh:rgba(255,255,255,.3);--gsh:rgba(0,0,0,.45);--pill:rgba(255,255,255,.1);--pillb:rgba(255,255,255,.2);--s2:rgba(255,255,255,.1);--b0:#070B1A;--b1:#2B4FA8;--b2:#5E2F96;--b3:#11706E;--b4:#8A4430}}
+
 body{margin:0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -40,7 +40,15 @@ a{color:var(--link)}
 .name{font-size:44px!important}
 .hero{padding:24px!important}
 }
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ink:#EEF2FF;--mut:#B6C0DC;--acc:#A9BBFF;--link:#9DB4FF;--g1:rgba(255,255,255,.13);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.2);--gh:rgba(255,255,255,.3);--gsh:rgba(0,0,0,.45);--pill:rgba(255,255,255,.1);--pillb:rgba(255,255,255,.2);--s2:rgba(255,255,255,.1);--b0:#070B1A;--b1:#2B4FA8;--b2:#5E2F96;--b3:#11706E;--b4:#8A4430}}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#EEF2FF;--mut:#B6C0DC;--acc:#A9BBFF;--link:#9DB4FF;--g1:rgba(255,255,255,.13);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.2);--gh:rgba(255,255,255,.3);--gsh:rgba(0,0,0,.45);--pill:rgba(255,255,255,.1);--pillb:rgba(255,255,255,.2);--s2:rgba(255,255,255,.1);--b0:#070B1A;--b1:#2B4FA8;--b2:#5E2F96;--b3:#11706E;--b4:#8A4430}
+:root[data-theme="light"]{color-scheme:light}
+.tg{display:inline-flex;padding:3px;border-radius:999px;background:var(--s2);border:1px solid var(--pillb)}
+.tg button{width:44px;height:34px;border:0;border-radius:999px;background:transparent;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.tg button[aria-pressed="true"]{background:var(--gh);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <div style="font-family:Inter,sans-serif;color:var(--ink)">
@@ -50,8 +58,8 @@ a{color:var(--link)}
 <div class="w" style="padding-top:20px;position:sticky;top:0;z-index:5">
 <div class="g nav" style="border-radius:999px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 24px">
 <span style="font-weight:700;font-size:18px;letter-spacing:-.01em">Brillyan Lorinanto</span>
-<span style="display:flex;flex-wrap:wrap;gap:8px 22px">
-<a href="#services">Services</a><a href="#work">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px">
+<a href="#services">Services</a><a href="#work">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a><span class="tg" role="group" aria-label="Theme"><button type="button" data-t="light" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-t="dark" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span>
 </span>
 </div>
 </div>
@@ -95,7 +103,7 @@ a{color:var(--link)}
 <h2 class="h2">Portfolio</h2>
 <p class="lead">Sample projects I am building to show how I work. They are practice work, not past client engagements.</p>
 <div class="grid">
-<div class="g card"><span class="tag">Sample · In progress</span><h3>5-day trip itinerary</h3><p>Schedule, transport notes, budget table and booking checklist.</p></div>
+<a href="projects/itinerary.html" class="g card" style="text-decoration:none;display:block"><span class="tag">Sample · View project</span><h3>5-day trip itinerary</h3><p>Day-by-day schedule, flights, stays and booking checklist for a group trip to Kuala Lumpur.</p></a>
 <div class="g card"><span class="tag">Sample · In progress</span><h3>Inbox and calendar case study</h3><p>Mock emails sorted, replies drafted and a weekly calendar across time zones.</p></div>
 <div class="g card"><span class="tag">Sample · In progress</span><h3>Spreadsheet clean-up</h3><p>A messy dataset turned into a clear sheet with formulas, shown before and after.</p></div>
 <div class="g card"><span class="tag">Sample · In progress</span><h3>Email templates and minutes</h3><p>Inquiry replies, follow-ups and meeting minutes with action items.</p></div>
@@ -133,5 +141,12 @@ a{color:var(--link)}
 
 </div>
 </div>
+<script>
+(function(){var r=document.documentElement,b=document.querySelectorAll(".tg button"),m=window.matchMedia("(prefers-color-scheme: dark)");
+function cur(){var t=r.getAttribute("data-theme");return t||(m.matches?"dark":"light")}
+function sync(){var c=cur();b.forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-t")===c?"true":"false")})}
+b.forEach(function(x){x.addEventListener("click",function(){var t=x.getAttribute("data-t");r.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}sync()})});
+if(m.addEventListener)m.addEventListener("change",sync);sync()})();
+</script>
 </body>
 </html>
